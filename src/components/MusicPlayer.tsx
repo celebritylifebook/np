@@ -16,11 +16,12 @@ export function MusicPlayer() {
   const [hasInteracted, setHasInteracted] = useState(false);
 
   useEffect(() => {
-    if (typeof Audio !== "undefined") {
+    // Ensure this runs only on the client
+    if (typeof window !== "undefined") {
       const audio = new Audio('/soft-piano.mp3');
       audio.loop = true;
       audioRef.current = audio;
-      
+
       return () => {
         audio.pause();
         audioRef.current = null;
@@ -29,21 +30,27 @@ export function MusicPlayer() {
   }, []);
 
   const toggleMute = () => {
-    if (audioRef.current) {
-      if (!hasInteracted) {
-        setHasInteracted(true);
-        // Autoplay is often blocked until user interaction.
-        // We'll attempt to play here for the first time.
-        audioRef.current.play().then(() => {
-          const currentlyMuted = false;
-          audioRef.current!.muted = currentlyMuted;
-          setIsMuted(currentlyMuted);
-        }).catch(error => console.error("Audio playback failed on first interaction:", error));
-      } else {
-        const currentlyMuted = !audioRef.current.muted;
-        audioRef.current.muted = currentlyMuted;
-        setIsMuted(currentlyMuted);
-      }
+    const audio = audioRef.current;
+    if (!audio) return;
+  
+    if (!hasInteracted) {
+      setHasInteracted(true);
+      // Attempt to play to see if autoplay is allowed.
+      audio.play().then(() => {
+        // If play succeeds, we are not muted.
+        setIsMuted(false);
+        audio.muted = false;
+      }).catch(error => {
+        // Autoplay was blocked. We will stay in a muted state visually.
+        // The user will need to click again to unmute after this initial interaction.
+        console.error("Audio autoplay was prevented.", error);
+        setIsMuted(true);
+        audio.muted = true;
+      });
+    } else {
+      const currentlyMuted = !audio.muted;
+      audio.muted = currentlyMuted;
+      setIsMuted(currentlyMuted);
     }
   };
 
@@ -52,6 +59,11 @@ export function MusicPlayer() {
       audioRef.current.muted = isMuted;
     }
   }, [isMuted]);
+
+  // This component will not render if Audio is not available (e.g. during SSR)
+  if (typeof Audio === 'undefined') {
+    return null;
+  }
 
   return (
     <TooltipProvider>

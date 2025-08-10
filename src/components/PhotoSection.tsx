@@ -80,8 +80,8 @@ export function PhotoSection({
         data-ai-hint={imageHint}
       />
       <div className="absolute inset-0 bg-black/10" />
-      <div className="absolute bottom-0 left-0 w-full bg-black/50 p-6 backdrop-blur-sm md:p-8">
-        <p className="font-headline text-lg tracking-wide text-white/90 md:text-xl lg:text-2xl text-center">
+      <div className="absolute bottom-0 left-0 w-full bg-black/50 p-6 backdrop-blur-sm">
+        <p className="font-headline text-lg tracking-wide text-white/90 text-center">
           {caption}
         </p>
       </div>
