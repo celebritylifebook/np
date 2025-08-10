@@ -45,7 +45,7 @@ export function InteractiveIntro({ onFinished }: InteractiveIntroProps) {
             buttonText: 'Continue'
         },
         {
-            text: "I hope you love it as much as I love you.",
+            text: "I'm really excited to share this with you.",
             hasInput: false,
             buttonText: 'Begin Our Story'
         }
