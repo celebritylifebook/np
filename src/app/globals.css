@@ -80,6 +80,36 @@ html {
   .icon-glow {
     filter: drop-shadow(0 0 10px hsl(var(--primary)));
   }
+
+  @keyframes-down {
+    from {
+        transform: translateY(100%) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+  }
+
+  @keyframes fade-out-down {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(100%) scale(0.9);
+        opacity: 0;
+    }
+  }
+
+  .animate-fade-in-up {
+      animation: fade-in-up 0.5s ease-out forwards;
+  }
+
+  .animate-fade-out-down {
+      animation: fade-out-down 0.5s ease-in forwards;
+  }
 }
 
 @keyframes fadeIn {

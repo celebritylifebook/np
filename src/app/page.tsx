@@ -1,5 +1,10 @@
+
+"use client";
+
+import { useState } from 'react';
 import { FutureChapter } from '@/components/FutureChapter';
 import { PhotoSection } from '@/components/PhotoSection';
+import { InteractiveIntro } from '@/components/InteractiveIntro';
 
 const photos = [
   {
@@ -55,18 +60,26 @@ const photos = [
 ];
 
 export default function Home() {
+  const [introFinished, setIntroFinished] = useState(false);
+
   return (
     <main className="bg-background">
-      {photos.map((photo, index) => (
-        <PhotoSection
-          key={index}
-          imageUrl={photo.imageUrl}
-          caption={photo.caption}
-          alt={`Photo ${index + 1}: ${photo.caption}`}
-          imageHint={photo.imageHint}
-        />
-      ))}
-      <FutureChapter />
+      {!introFinished ? (
+        <InteractiveIntro onFinished={() => setIntroFinished(true)} />
+      ) : (
+        <>
+          {photos.map((photo, index) => (
+            <PhotoSection
+              key={index}
+              imageUrl={photo.imageUrl}
+              caption={photo.caption}
+              alt={`Photo ${index + 1}: ${photo.caption}`}
+              imageHint={photo.imageHint}
+            />
+          ))}
+          <FutureChapter />
+        </>
+      )}
     </main>
   );
 }
