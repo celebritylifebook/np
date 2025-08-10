@@ -13,19 +13,14 @@ import {
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
-  // We need to set the audio ref in a useEffect to avoid hydration issues
   useEffect(() => {
     if (typeof Audio !== "undefined") {
       const audio = new Audio('/soft-piano.mp3');
       audio.loop = true;
-      audio.autoplay = true;
-      audio.muted = true;
       audioRef.current = audio;
       
-      // Attempt to play on mount, will be silent if muted
-      audio.play().catch(error => console.info("User interaction needed to play audio.", error));
-
       return () => {
         audio.pause();
         audioRef.current = null;
@@ -35,14 +30,28 @@ export function MusicPlayer() {
 
   const toggleMute = () => {
     if (audioRef.current) {
-      const currentlyMuted = !audioRef.current.muted;
-      audioRef.current.muted = currentlyMuted;
-      setIsMuted(currentlyMuted);
-      if (!currentlyMuted) {
-        audioRef.current.play().catch(error => console.error("Audio playback failed:", error));
+      if (!hasInteracted) {
+        setHasInteracted(true);
+        // Autoplay is often blocked until user interaction.
+        // We'll attempt to play here for the first time.
+        audioRef.current.play().then(() => {
+          const currentlyMuted = false;
+          audioRef.current!.muted = currentlyMuted;
+          setIsMuted(currentlyMuted);
+        }).catch(error => console.error("Audio playback failed on first interaction:", error));
+      } else {
+        const currentlyMuted = !audioRef.current.muted;
+        audioRef.current.muted = currentlyMuted;
+        setIsMuted(currentlyMuted);
       }
     }
   };
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.muted = isMuted;
+    }
+  }, [isMuted]);
 
   return (
     <TooltipProvider>
