@@ -35,19 +35,19 @@ export function InteractiveIntro({ onFinished }: InteractiveIntroProps) {
             buttonText: 'Send'
         },
         {
-            text: "I'm so glad to hear that. I made something special for you.",
+            text: "That's good to hear. I put together something I thought you might like.",
             hasInput: false,
-            buttonText: 'Next'
+            buttonText: 'Oh really?'
         },
         {
-            text: "It's a little journey through our story, from my eyes to yours.",
+            text: "Just a little something to make you smile.",
             hasInput: false,
             buttonText: 'Continue'
         },
         {
-            text: "I'm really excited to share this with you.",
+            text: "Hope you enjoy it!",
             hasInput: false,
-            buttonText: 'Begin Our Story'
+            buttonText: "Let's see it"
         }
     ];
 
