@@ -14,13 +14,12 @@ export function VideoChapter() {
       <div className="z-10 flex w-full flex-col items-center gap-8">
         <div className="flex flex-col md:flex-row gap-12 items-center">
           {videos.map((video) => (
-            <div key={video.id} className="flex flex-col gap-4 items-center">
-                <h2 className="font-headline text-2xl text-foreground text-glow px-4 h-16">
+            <div key={video.id} className="flex w-full max-w-sm flex-col gap-4 items-center">
+                <h2 className="font-headline text-2xl text-foreground text-glow px-4 min-h-16 flex items-center justify-center">
                     {video.caption}
                 </h2>
                 <div
-                className="relative overflow-hidden rounded-lg shadow-2xl shadow-primary/20"
-                style={{ width: '315px', height: '560px' }}
+                className="relative overflow-hidden rounded-lg shadow-2xl shadow-primary/20 w-full aspect-[9/16]"
                 >
                 <iframe
                     className="absolute top-0 left-0 h-full w-full"
