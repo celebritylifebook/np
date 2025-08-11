@@ -15,7 +15,7 @@ export function VideoChapter() {
         >
           <iframe
             className="absolute top-0 left-0 h-full w-full"
-            src="https://www.youtube.com/embed/9J38J6n6vc0?autoplay=1&mute=1&loop=1&playlist=9J38J6n6vc0&controls=0&showinfo=0&rel=0"
+            src="https://www.youtube.com/embed/m3sxmTRz9qY?autoplay=1&mute=1&loop=1&playlist=m3sxmTRz9qY&controls=0&showinfo=0&rel=0"
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
