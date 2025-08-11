@@ -8,34 +8,34 @@ import { StoryChapter } from '@/components/StoryChapter';
 
 const chapters = [
   {
-    text: 'The day we first met, a new chapter began.',
+    text: 'Are you a magician? Because whenever I look at you, everyone else disappears.',
   },
   {
-    text: 'Our first adventure together, etched in my memory.',
+    text: 'I’m not a photographer, but I can definitely picture us together.',
   },
   {
-    text: 'Lost in laughter and city lights.',
+    text: 'Do you have a map? I just got lost in your eyes.',
   },
   {
-    text: 'Finding serenity in shared moments, and in each other.',
+    text: 'If you were a vegetable, you’d be a cute-cumber.',
   },
   {
-    text: 'A quiet moment, a loud heartbeat.',
+    text: 'Aside from being gorgeous, what do you do for a living?',
   },
   {
-    text: 'Celebrating milestones, big and small.',
+    text: 'Do you believe in love at first sight, or should I walk by again?',
   },
   {
-    text: 'Building something special, one memory at a time.',
+    text: 'I was wondering if you had an extra heart. Mine was just stolen.',
   },
   {
-    text: 'Through every moment, by your side.',
+    text: 'Are you tired? Because you\'ve been running through my mind all day.',
   },
   {
-    text: 'A promise whispered under the stars.',
+    text: 'My friends bet me I couldn\'t talk to the prettiest person here. Want to use their money to buy drinks?',
   },
   {
-    text: 'Today, and all of our tomorrows.',
+    text: 'Well, here I am. What are your other two wishes?',
   },
 ];
 
