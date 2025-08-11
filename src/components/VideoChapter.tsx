@@ -5,10 +5,11 @@ export function VideoChapter() {
   const videos = [
     { id: '9J38J6n6vc0', title: 'A special video for Peace (1)', caption: 'Words are great, but some things just leave you speechless...' },
     { id: 'm3sxmTRz9qY', title: 'A special video for Peace (2)', caption: 'And then there are the moments that take your breath away...' },
+    { id: 'yMsF-9qYP2E', title: 'A special video for Peace (3)', caption: 'But this... this one is my favorite.' },
   ];
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 text-center">
+    <section className="relative flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 py-12 text-center">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/10 to-transparent" />
       <div className="z-10 flex w-full flex-col items-center gap-8">
         <div className="flex flex-col md:flex-row gap-12 items-center">
