@@ -3,59 +3,39 @@
 
 import { useState } from 'react';
 import { FutureChapter } from '@/components/FutureChapter';
-import { PhotoSection } from '@/components/PhotoSection';
 import { InteractiveIntro } from '@/components/InteractiveIntro';
+import { StoryChapter } from '@/components/StoryChapter';
 
-const photos = [
+const chapters = [
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'The day we first met, a new chapter began.',
-    imageHint: 'couple meeting',
+    text: 'The day we first met, a new chapter began.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'Our first adventure together, etched in my memory.',
-    imageHint: 'couple adventure',
+    text: 'Our first adventure together, etched in my memory.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'Lost in laughter and city lights.',
-    imageHint: 'couple laughing',
+    text: 'Lost in laughter and city lights.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'Finding serenity in nature, and in each other.',
-    imageHint: 'couple nature',
+    text: 'Finding serenity in shared moments, and in each other.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'A quiet moment, a loud heartbeat.',
-    imageHint: 'quiet moment',
+    text: 'A quiet moment, a loud heartbeat.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'Celebrating milestones, big and small.',
-    imageHint: 'couple celebration',
+    text: 'Celebrating milestones, big and small.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'Building our home, one memory at a time.',
-    imageHint: 'couple home',
+    text: 'Building something special, one memory at a time.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'Through every season, by your side.',
-    imageHint: 'couple seasons',
+    text: 'Through every moment, by your side.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'A promise whispered under the stars.',
-    imageHint: 'couple promise',
+    text: 'A promise whispered under the stars.',
   },
   {
-    imageUrl: 'https://placehold.co/1080x1920.png',
-    caption: 'Today, and all of our tomorrows.',
-    imageHint: 'couple future',
+    text: 'Today, and all of our tomorrows.',
   },
 ];
 
@@ -68,13 +48,10 @@ export default function Home() {
         <InteractiveIntro onFinished={() => setIntroFinished(true)} />
       ) : (
         <>
-          {photos.map((photo, index) => (
-            <PhotoSection
+          {chapters.map((chapter, index) => (
+            <StoryChapter
               key={index}
-              imageUrl={photo.imageUrl}
-              caption={photo.caption}
-              alt={`Photo ${index + 1}: ${photo.caption}`}
-              imageHint={photo.imageHint}
+              text={chapter.text}
             />
           ))}
           <FutureChapter />
